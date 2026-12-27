@@ -1,10 +1,22 @@
-# Restaurantto API
+<h1 align="center">Restaurantto API</h1>
+<h3 align="center">Point-of-sale back end for restaurants, in Kotlin and Spring Boot with Clean Architecture</h3>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Kotlin-7F52FF?style=for-the-badge&logo=kotlin&logoColor=white" alt="Kotlin" />
+  <img src="https://img.shields.io/badge/Java-ED8B00?style=for-the-badge&logo=openjdk&logoColor=white" alt="Java" />
+  <img src="https://img.shields.io/badge/Spring_Boot-6DB33F?style=for-the-badge&logo=springboot&logoColor=white" alt="Spring Boot" />
+  <img src="https://img.shields.io/badge/PostgreSQL-4169E1?style=for-the-badge&logo=postgresql&logoColor=white" alt="PostgreSQL" />
+</p>
 
 Kotlin + Spring Boot backend for [Restaurantto-Web](https://github.com/HenriqueCosta05/Restaurantto-Web), a PDV
 (point-of-sale) system for restaurants. Built following Robert C. Martin's Clean Architecture: business rules are
 framework-, database-, and delivery-mechanism-independent, and every dependency points inward.
 
+**Status:** in development. There are no automated tests yet, and role-based authorization is not wired (see Known follow-ups).
+
 ## Architecture
+
+![Layers: web adapter, application use cases, domain, and infrastructure implementing the ports against the database](.github/assets/layers.svg)
 
 Each business capability is its own top-level package (screaming architecture), each split into four layers:
 
@@ -48,8 +60,7 @@ relevant list endpoint (or a future aggregation/BFF endpoint can be added withou
 
 ## Running locally
 
-Requires JDK 21. This repo does not ship a Gradle wrapper yet — generate one once with a local Gradle install
-(`gradle wrapper`), or simply open the project in IntelliJ IDEA, which offers to do this automatically on import.
+Requires JDK 21. The Gradle wrapper is included.
 
 ```bash
 ./gradlew bootRun
@@ -88,4 +99,3 @@ Every CRUD feature follows the same shape: `POST /api/<resource>`, `GET /api/<re
 - Role-based authorization (`@PreAuthorize`) is not yet wired per-endpoint; every non-public route currently only
   requires *some* valid JWT, regardless of role. `GET /api/prospections` in particular should be restricted to
   `ADMIN` once that's in place.
-- No Gradle wrapper checked in — see "Running locally" above.
